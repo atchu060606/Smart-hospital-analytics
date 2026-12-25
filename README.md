@@ -1,6 +1,6 @@
 # Smart Hospital Data Analytics Dashboard
 
-![Dashboard](screenshot.png.jpeg)
+![Dashboard](Screenshot.png)
 
 ## Project Description
 A dashboard that displays hospital operations information: patient numbers,
