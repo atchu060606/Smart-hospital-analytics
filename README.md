@@ -1,5 +1,7 @@
 # Smart Hospital Data Analytics Dashboard
 
+![Dashboard](screenshot.png)
+
 ## Project Description
 A dashboard that displays hospital operations information: patient numbers,
 beds, doctors, waiting times and department load.
