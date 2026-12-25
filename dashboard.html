@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hospital Analytics Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <h1>Hospital Analytics Dashboard</h1>
+        <p>Patient Flow &amp; Resource Optimization</p>
+        <nav><a href="index.html">Home</a></nav>
+    </header>
+
+    <main>
+
+        <section aria-labelledby="overviewTitle">
+            <h2 id="overviewTitle">Hospital Overview</h2>
+            <p id="connectionStatus" class="status" role="status">Loading data from the backend...</p>
+
+            <div class="dashboard">
+                <div class="card">
+                    <h3>Total Patients</h3>
+                    <p id="totalPatients">—</p>
+                </div>
+                <div class="card">
+                    <h3>Average Waiting Time</h3>
+                    <p id="waitingTime">—</p>
+                </div>
+                <div class="card">
+                    <h3>Bed Occupancy</h3>
+                    <p id="bedOccupancy">—</p>
+                </div>
+                <div class="card">
+                    <h3>Available Beds</h3>
+                    <p id="bedsAvailable">—</p>
+                </div>
+                <div class="card">
+                    <h3>Admitted Patients</h3>
+                    <p id="admittedPatients">—</p>
+                </div>
+                <div class="card">
+                    <h3>Discharged Patients</h3>
+                    <p id="dischargedPatients">—</p>
+                </div>
+                <div class="card">
+                    <h3>Doctors Available</h3>
+                    <p id="doctorsAvailable">—</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid-2">
+            <section class="panel">
+                <h2>Patient Department Analysis</h2>
+                <div class="chart-area">
+                    <canvas id="patientChart" role="img" aria-label="Bar chart of patients by department. Values are listed below."></canvas>
+                </div>
+                <dl class="values" id="patientData">
+                    <div><dt>Emergency</dt><dd data-value="120">120 patients</dd></div>
+                    <div><dt>General Medicine</dt><dd data-value="180">180 patients</dd></div>
+                    <div><dt>Cardiology</dt><dd data-value="95">95 patients</dd></div>
+                    <div><dt>Orthopedics</dt><dd data-value="75">75 patients</dd></div>
+                </dl>
+            </section>
+
+            <section class="panel">
+                <h2>Average Waiting Time</h2>
+                <div class="chart-area">
+                    <canvas id="waitingChart" role="img" aria-label="Chart of average waiting time by department. Values are listed below."></canvas>
+                </div>
+                <dl class="values" id="waitingData">
+                    <div><dt>Emergency</dt><dd data-value="45">45 min</dd></div>
+                    <div><dt>General Medicine</dt><dd data-value="32">32 min</dd></div>
+                    <div><dt>Cardiology</dt><dd data-value="28">28 min</dd></div>
+                    <div><dt>Orthopedics</dt><dd data-value="22">22 min</dd></div>
+                </dl>
+            </section>
+        </div>
+
+        <section class="panel">
+            <h2>Patient Flow by Department</h2>
+
+            <div class="flow-row">
+                <span>Emergency</span>
+                <div class="track"><div class="fill" style="width: 85%"></div></div>
+                <strong>85%</strong>
+            </div>
+            <div class="flow-row">
+                <span>General Medicine</span>
+                <div class="track"><div class="fill" style="width: 70%"></div></div>
+                <strong>70%</strong>
+            </div>
+            <div class="flow-row">
+                <span>Cardiology</span>
+                <div class="track"><div class="fill" style="width: 55%"></div></div>
+                <strong>55%</strong>
+            </div>
+            <div class="flow-row">
+                <span>Orthopedics</span>
+                <div class="track"><div class="fill" style="width: 45%"></div></div>
+                <strong>45%</strong>
+            </div>
+        </section>
+
+        <section>
+            <h2>Hospital Resource Status</h2>
+
+            <div class="resource-cards">
+                <div class="resource-card beds-card">
+                    <h3>Available Beds</h3>
+                    <p id="beds">—</p>
+                    <button type="button" id="updateBedsBtn" class="btn">Update Beds</button>
+                    <small id="bedsNote" aria-live="polite">From backend</small>
+                </div>
+
+                <div class="resource-card icu-card">
+                    <h3>Available ICU Beds</h3>
+                    <p id="icu">8</p>
+                    <button type="button" id="updateICUBtn" class="btn">Update ICU</button>
+                    <small>Sample value</small>
+                </div>
+
+                <div class="resource-card ambulance-card">
+                    <h3>Ambulances Available</h3>
+                    <p id="ambulance">5</p>
+                    <button type="button" id="updateAmbulanceBtn" class="btn">Update Ambulance</button>
+                    <small>Sample value</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel alert-box">
+            <h2>Emergency Alert System</h2>
+            <p>Demo: this button does not contact anyone yet.</p>
+            <button type="button" id="alertBtn" class="btn btn-danger">Send Emergency Alert</button>
+            <p id="alertMessage" role="alert"></p>
+        </section>
+
+        <section class="panel">
+            <h2>Hospital Performance</h2>
+            <p>
+                This dashboard helps analyze patient flow, waiting time,
+                bed occupancy and hospital resources.
+            </p>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
